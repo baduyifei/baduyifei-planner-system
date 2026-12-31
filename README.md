@@ -1,6 +1,6 @@
 BADUYIFEI PLANNER SYSTEM
 
-# BPS v0.2.0
+# BPS v0.3.0
 
 八度易飞 · 纸质计划系统
 
@@ -24,6 +24,7 @@ Humanistic Minimalism · 人文极简主义
 
 ## Paper Sizes · 纸张规格
 
+- XL · A4 — 210 × 297 mm（规划中）
 - L · B5 — 179 × 252 mm（规划中）
 - M · A5 — 148 × 210 mm（规划中）
 - S · A6 General — 95 × 171 mm（首发规格）
@@ -32,6 +33,6 @@ Humanistic Minimalism · 人文极简主义
 ## Project Information · 项目信息
 
 - Founded: 2026-12-31
-- Version: v0.2.0
+- Version: v0.3.0
 - Status: In Development
 - Author: Baduyifei
