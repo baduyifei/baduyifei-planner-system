@@ -1,6 +1,6 @@
 BADUYIFEI PLANNER SYSTEM
 
-# BPS v0.8.0
+# BPS v0.9.0
 
 八度易飞 · 纸质计划系统
 
@@ -33,6 +33,6 @@ Humanistic Minimalism · 人文极简主义
 ## Project Information · 项目信息
 
 - Founded: 2026-12-31
-- Version: v0.8.0
+- Version: v0.9.0
 - Status: In Development
 - Author: Baduyifei

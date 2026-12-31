@@ -1,6 +1,6 @@
 # BPS Design System · 设计规范
 
-Version: v0.8.0
+Version: v0.9.0
 Date: 2026-12-31
 
 ## 01. Design Principles · 设计原则
@@ -495,3 +495,80 @@ A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 - 优先采用矢量方式输出线条与点阵。
 - 所有线条及点阵须通过实际尺寸打印验证。
 - 0.25 pt 细线及浅色线须重点验证印刷清晰度。
+
+## Binding System · 装订系统
+
+### Binding Principles · 装订原则
+
+- 装订规格与纸张规格独立定义。
+- 使用 mm 作为装订参数及孔位坐标单位。
+- 装订孔不得侵入有效内容区域。
+- 双面内页采用镜像装订布局。
+- 装订参数须通过实际活页夹、打孔器及纸张验证。
+- 未验证的装订规格不得标记为正式兼容。
+
+### Binding Tokens · 装订令牌
+
+以下为 S 尺码 Personal 六孔装订候选参数。
+
+| Token | Description | Value |
+|---|---|---|
+| binding-hole-count | 装订孔数量 | 6 |
+| binding-hole-diameter | 装订孔直径 | 5.5 mm |
+| binding-hole-offset | 孔中心距纸边 | 5 mm |
+| binding-group-pitch | 组内孔距 | 19 mm |
+| binding-group-gap | 两组最近孔中心距 | 50.8 mm |
+| binding-total-span | 总中心跨度 | 126.8 mm |
+| binding-margin | 装订侧边距 | 10 mm |
+| binding-edge-clearance | 孔边至纸边余量 | 2.25 mm |
+| binding-content-clearance | 孔边至内容区余量 | 2.25 mm |
+
+### Binding Profiles · 装订配置
+
+| Size | Paper | Binding Profile | Status |
+|---|---|---|---|
+| XL | A4 | TBD | Planned |
+| L | B5 | TBD | Planned |
+| M | A5 | Six-ring | Candidate |
+| S | A6 General | Personal Six-ring | Pending Physical Validation |
+| XS | A7 Pocket | Pocket Six-ring | Candidate |
+
+### S-size Hole Coordinates · S 尺码孔位坐标
+
+- 纸张尺寸：95 × 171 mm。
+- 坐标原点：纸张左上角。
+- X 轴向右，Y 轴向下。
+- 六孔整体垂直居中。
+- 相邻孔距：19 / 19 / 50.8 / 19 / 19 mm。
+- 正面左侧装订，背面右侧装订。
+- 坐标单位：mm。
+
+| Hole | Front X | Back X | Y |
+|---|---|---|---|
+| 01 | 5 | 90 | 22.1 |
+| 02 | 5 | 90 | 41.1 |
+| 03 | 5 | 90 | 60.1 |
+| 04 | 5 | 90 | 110.9 |
+| 05 | 5 | 90 | 129.9 |
+| 06 | 5 | 90 | 148.9 |
+
+### Binding Implementation · 装订实现规范
+
+- 装订孔位与页边距分别管理。
+- 装订侧边距引用 Margin System。
+- 装订孔位不得随纸张等比例缩放。
+- 正反面孔位须保持物理重合。
+- 孔位预览与打印辅助标记须独立控制。
+- 默认成品内页不打印装订孔辅助标记。
+- 实际打印须采用 100% 原始尺寸。
+- 孔径、孔距及边缘余量须通过实物验证。
+- 其他尺码的装订参数后续独立定义。
+
+### Validation Status · 验证状态
+
+- 设计参数：Confirmed。
+- 几何计算：Verified。
+- 实际打印：Pending。
+- 打孔测试：Pending。
+- 活页夹兼容性：Pending。
+- 翻页及装订耐久性：Pending。
