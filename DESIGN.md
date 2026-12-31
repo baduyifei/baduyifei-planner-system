@@ -1,6 +1,6 @@
 # BPS Design System · 设计规范
 
-Version: v0.4.0
+Version: v0.5.0
 Date: 2026-12-31
 
 ## 01. Design Principles · 设计原则
@@ -196,3 +196,87 @@ A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 - 支持纯黑墨输出时使用 25% K。
 - RGB 与 CMYK 输出效果须分别验证。
 - 浅色线条及辅助文字须通过实际打印验证。
+
+## Spacing System · 间距系统
+
+### Spacing Principles · 间距原则
+
+- 使用 mm 作为纸质排版间距单位。
+- Base Unit · 基础间距单位：2 mm。
+- Micro Unit · 精细间距单位：1 mm。
+- 保持视觉秩序、合理留白与有效书写空间。
+- 不通过整体等比例缩放适配不同纸张。
+- 根据纸张尺寸调整区块间距与信息密度。
+- 书写行距独立于基础间距系统。
+- 五种纸张规格采用统一的默认书写行距。
+
+### Primitive Spacing Tokens · 原始间距令牌
+
+| Token | Value |
+|---|---|
+| space-0 | 0 mm |
+| space-1 | 1 mm |
+| space-2 | 2 mm |
+| space-4 | 4 mm |
+| space-6 | 6 mm |
+| space-8 | 8 mm |
+| space-12 | 12 mm |
+| space-16 | 16 mm |
+| space-24 | 24 mm |
+| space-32 | 32 mm |
+
+### Semantic Spacing Tokens · 语义间距令牌
+
+以下默认值以 S · A6 General 首发规格为基准。
+
+| Token | Value | Usage |
+|---|---|---|
+| gap-brand-title | 8 mm | 品牌标识与标题 |
+| gap-title-rule | 4 mm | 标题与主分隔线 |
+| gap-rule-content | 8 mm | 主分隔线与正文 |
+| gap-element | 2 mm | 关联元素间距 |
+| gap-group | 8 mm | 内容组间距 |
+| gap-section | 12 mm | 内容区块间距 |
+| gap-content-footer | ≥12 mm | 正文与页脚最小间距 |
+
+### Writing Pitch · 书写行距
+
+| Token | Name | Value |
+|---|---|---|
+| pitch-extra-compact | Extra Compact · 超紧凑 | 4 mm |
+| pitch-compact | Compact · 紧凑 | 5 mm |
+| pitch-regular | Regular · 常规 | 6 mm |
+| pitch-standard | Standard · 标准 | 7 mm |
+| pitch-comfortable | Comfortable · 舒适 | 8 mm |
+| pitch-spacious | Spacious · 宽松 | 10 mm |
+
+- 默认书写行距：8 mm。
+- 书写行距定义为相邻书写辅助线之间的垂直距离。
+- 五种纸张规格统一采用 8 mm 默认书写行距，不随纸张尺寸等比例缩放。
+- 根据内页功能选择其他书写行距。
+- 实际书写舒适度须通过打印测试验证。
+
+### Five-size Spacing Mapping · 五级尺码间距映射
+
+单位：mm。
+
+| Token | XL | L | M | S | XS |
+|---|---|---|---|---|---|
+| gap-brand-title | 12 | 12 | 8 | 8 | 6 |
+| gap-title-rule | 4 | 4 | 4 | 4 | 4 |
+| gap-rule-content | 12 | 12 | 8 | 8 | 6 |
+| gap-element | 2 | 2 | 2 | 2 | 2 |
+| gap-group | 12 | 12 | 8 | 8 | 6 |
+| gap-section | 16 | 16 | 12 | 12 | 8 |
+| pitch-comfortable | 8 | 8 | 8 | 8 | 8 |
+| gap-content-footer | ≥16 | ≥16 | ≥12 | ≥12 | ≥8 |
+
+### Spacing Implementation · 间距实现规范
+
+- 原始间距令牌作为基础物理长度。
+- 语义间距令牌根据纸张尺码映射至原始间距令牌。
+- 元素间距以相邻布局盒边界之间的距离计算。
+- 书写行距以相邻书写线中心之间的距离计算。
+- 正文与页脚间距为最小安全距离。
+- 页边距、装订留白与网格参数由独立规范定义。
+- 所有物理间距须在实际尺寸打印条件下验证。
