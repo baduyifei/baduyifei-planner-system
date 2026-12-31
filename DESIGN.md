@@ -1,6 +1,6 @@
 # BPS Design System · 设计规范
 
-Version: v0.6.0
+Version: v0.7.0
 Date: 2026-12-31
 
 ## 01. Design Principles · 设计原则
@@ -344,3 +344,67 @@ A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 - 页边距与装订留白由独立规范定义。
 - 线条粗细与点阵直径由后续规范定义。
 - 所有网格须通过实际尺寸打印验证。
+
+## Margin System · 页边距系统
+
+### Margin Principles · 页边距原则
+
+- 使用 mm 作为页边距物理尺寸单位。
+- 采用紧凑型页边距设计。
+- 优先保证有效书写空间。
+- 保留必要的装订安全空间。
+- 不通过整体等比例缩放适配不同纸张。
+- 页边距包含页面所有内容的外部留白。
+- 品牌标识、标题、正文及页脚均位于有效内容区域内。
+
+### Margin Tokens · 页边距令牌
+
+| Token | Name |
+|---|---|
+| margin-top | Top · 顶部边距 |
+| margin-bottom | Bottom · 底部边距 |
+| margin-inner | Inner · 装订侧边距 |
+| margin-outer | Outer · 外侧边距 |
+
+### Five-size Margin Mapping · 五级尺码边距映射
+
+单位：mm。
+
+| Token | XL | L | M | S | XS |
+|---|---|---|---|---|---|
+| margin-top | 10 | 8 | 6 | 5 | 5 |
+| margin-bottom | 10 | 8 | 6 | 5 | 5 |
+| margin-inner | 15 | 12 | 12 | 10 | 10 |
+| margin-outer | 10 | 8 | 6 | 5 | 5 |
+| Status | Provisional | Provisional | Provisional | Confirmed | Provisional |
+
+- S 尺码页边距为已确认设计参数。
+- 其他四种尺码的边距暂定。
+- 所有尺码均须通过实际打印及装订验证。
+
+### Mirrored Margins · 镜像页边距
+
+- 使用 Inner 和 Outer 逻辑边距。
+- Recto 正面：左侧为 Inner，右侧为 Outer。
+- Verso 反面：左侧为 Outer，右侧为 Inner。
+- 双面打印时保持装订侧边距镜像对应。
+- 顶部与底部边距不随正反面改变。
+
+### Content Area · 有效内容区域
+
+- Content Width = Paper Width - Inner - Outer。
+- Content Height = Paper Height - Top - Bottom。
+- Content Area = Content Width × Content Height。
+- S 尺码有效内容区域：80 × 161 mm。
+- S 尺码有效内容面积：12880 mm²。
+- S 尺码有效内容面积占比：79.29%。
+
+### Margin Implementation · 页边距实现规范
+
+- 网格不得超出有效内容区域。
+- 保持默认 8 mm 书写行距。
+- 保持默认 15% 横线黑色浓度。
+- 装订孔位及孔径由 Binding System 独立定义。
+- 页边距须满足实际打印机的可打印区域要求。
+- 不得通过自动缩放改变内页实际物理尺寸。
+- 装订安全性须通过实际打孔及翻页验证。
