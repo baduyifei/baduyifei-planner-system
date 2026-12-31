@@ -1,6 +1,6 @@
 # BPS Design System · 设计规范
 
-Version: v0.1.0
+Version: v0.2.0
 Date: 2026-12-31
 
 ## 01. Design Principles · 设计原则
@@ -43,6 +43,26 @@ Date: 2026-12-31
 
 ## 04. Print Standards · 印刷规范
 
-首发纸张规格：Personal（95 × 171 mm）。
+### Paper Sizes · 纸张规格
+
+| Size Code | Paper Size | Width | Height |
+|---|---|---:|---:|
+| L | B5 | 179 mm | 252 mm |
+| M | A5 | 148 mm | 210 mm |
+| S | A6 General | 95 mm | 171 mm |
+| XS | A7 Pocket | 81 mm | 120 mm |
+
+首发纸张规格：S · A6 General（95 × 171 mm）。
+
+尺码标识（Size Code）：L（Large）、M（Medium）、S（Small）、XS（Extra Small）。
+
+BPS 采用以下纸张尺寸定义：
+
+- B5：BPS 自定义尺寸，179 × 252 mm。
+- A5：ISO 216 标准尺寸，148 × 210 mm。
+- A6 General：对应 Filofax Personal。
+- A7 Pocket：对应 Filofax Pocket。
+
+A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 
 具体印刷参数、装订孔位与双面打印规范将在设计和实物验证后确定。
