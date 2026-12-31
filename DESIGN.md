@@ -1,6 +1,6 @@
 # BPS Design System · 设计规范
 
-Version: v0.7.0
+Version: v0.8.0
 Date: 2026-12-31
 
 ## 01. Design Principles · 设计原则
@@ -408,3 +408,90 @@ A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 - 页边距须满足实际打印机的可打印区域要求。
 - 不得通过自动缩放改变内页实际物理尺寸。
 - 装订安全性须通过实际打孔及翻页验证。
+
+
+## Stroke System · 线条系统
+
+### Stroke Principles · 线条设计原则
+
+- 使用 pt 作为印刷线宽单位。
+- 使用 mm 作为点阵直径单位。
+- 五种纸张规格统一采用相同的物理线宽。
+- 不随纸张尺寸等比例缩放。
+- 通过线宽建立清晰的视觉层级。
+- 书写辅助线不得干扰手写内容。
+- 线宽、颜色、浓度与间距由对应系统独立管理。
+
+### Stroke Scale · 线宽等级
+
+| Token | Name | Value |
+|---|---|---|
+| stroke-hairline | Hairline · 极细 | 0.25 pt |
+| stroke-thin | Thin · 细线 | 0.50 pt |
+| stroke-regular | Regular · 常规 | 0.75 pt |
+| stroke-medium | Medium · 中等 | 1.00 pt |
+| stroke-strong | Strong · 粗线 | 1.50 pt |
+| stroke-bold | Bold · 加粗 | 2.00 pt |
+
+### Semantic Stroke Tokens · 语义线条令牌
+
+| Token | Usage | Value |
+|---|---|---|
+| stroke-heading | 标题分隔线 | 1.00 pt |
+| stroke-section | 区块分隔线 | 0.75 pt |
+| stroke-writing | 书写辅助线 | 0.50 pt |
+| stroke-grid | 方格线 | 0.25 pt |
+| stroke-table | 表格线 | 0.50 pt |
+| stroke-checkbox | 复选框边线 | 0.75 pt |
+| stroke-subtle | 弱分隔线 | 0.25 pt |
+
+### Stroke Styles · 线条样式
+
+| Style | Description |
+|---|---|
+| Solid | 实线 |
+| Dashed | 虚线 |
+| Dotted | 点线 |
+
+- 默认线型为 Solid 实线。
+- 虚线及点线根据内页功能选择。
+- 虚线与点线的具体节奏参数暂不锁定。
+- 点线与点阵网格为不同的视觉元素。
+
+### Dot Diameter · 点阵直径
+
+| Token | Value |
+|---|---|
+| dot-diameter | 0.50 mm |
+
+- 默认点阵直径为 0.50 mm。
+- 五种纸张规格保持一致。
+- 点阵间距由 Grid System 定义。
+- 点阵颜色与浓度由对应色彩及网格规范定义。
+
+### Five-size Stroke Mapping · 五级尺码线宽映射
+
+线宽单位为 pt，点阵直径单位为 mm。
+
+| Token | XL | L | M | S | XS |
+|---|---|---|---|---|---|
+| stroke-heading | 1 | 1 | 1 | 1 | 1 |
+| stroke-section | 0.75 | 0.75 | 0.75 | 0.75 | 0.75 |
+| stroke-writing | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| stroke-grid | 0.25 | 0.25 | 0.25 | 0.25 | 0.25 |
+| stroke-table | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| stroke-checkbox | 0.75 | 0.75 | 0.75 | 0.75 | 0.75 |
+| stroke-subtle | 0.25 | 0.25 | 0.25 | 0.25 | 0.25 |
+| dot-diameter | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+
+### Stroke Implementation · 线条实现规范
+
+- 默认标题分隔线宽：1.00 pt。
+- 默认书写辅助线宽：0.50 pt。
+- 默认点阵直径：0.50 mm。
+- 保持默认 8 mm 书写行距。
+- 保持默认 15% 横线黑色浓度。
+- 线条不得超出有效内容区域。
+- 优先采用矢量方式输出线条与点阵。
+- 所有线条及点阵须通过实际尺寸打印验证。
+- 0.25 pt 细线及浅色线须重点验证印刷清晰度。
