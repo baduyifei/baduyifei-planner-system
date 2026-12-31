@@ -1,6 +1,6 @@
 # BPS Design System · 设计规范
 
-Version: v0.5.0
+Version: v0.6.0
 Date: 2026-12-31
 
 ## 01. Design Principles · 设计原则
@@ -171,7 +171,7 @@ A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 | text-secondary | #706E68 | 次要文字 |
 | text-tertiary | #9B9992 | 辅助文字 |
 | rule-strong | #292824 | 主分隔线 |
-| rule-writing | #BFBFBF | 书写辅助线 |
+| rule-writing | #D9D9D9 | 书写辅助线 |
 | rule-grid | #D5D4CF | 网格线 |
 | rule-subtle | #E3E2DE | 弱分隔线 |
 
@@ -190,10 +190,10 @@ A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 
 ### Writing Rule · 书写辅助线
 
-- 默认黑色浓度：25%。
-- 白色背景下的 RGB 等效灰色：#BFBFBF。
+- 默认黑色浓度：15%。
+- 白色背景下的 RGB 等效灰色：#D9D9D9。
 - 支持根据实际打印效果调整。
-- 支持纯黑墨输出时使用 25% K。
+- 支持纯黑墨输出时使用 15% K。
 - RGB 与 CMYK 输出效果须分别验证。
 - 浅色线条及辅助文字须通过实际打印验证。
 
@@ -280,3 +280,67 @@ A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 - 正文与页脚间距为最小安全距离。
 - 页边距、装订留白与网格参数由独立规范定义。
 - 所有物理间距须在实际尺寸打印条件下验证。
+
+## Grid System · 网格系统
+
+### Grid Principles · 网格原则
+
+- 使用 mm 作为网格物理尺寸单位。
+- 五种纸张规格共用基础网格间距。
+- 不通过整体等比例缩放适配不同纸张。
+- 根据有效内容区域调整网格数量。
+- 优先保证书写舒适度与视觉秩序。
+- 网格线不得干扰主要书写内容。
+
+### Grid Types · 网格类型
+
+| Type | Name | Default Pitch | Status |
+|---|---|---|---|
+| ruled | Ruled · 横线网格 | 8 mm | Confirmed |
+| square | Square · 方格网格 | 5 mm | Provisional |
+| dot | Dot · 点阵网格 | 5 mm | Provisional |
+| blank | Blank · 空白内页 | N/A | Defined |
+| column | Column · 分栏网格 | Adaptive | Defined |
+| modular | Modular · 模块网格 | Adaptive | Defined |
+
+### Grid Tokens · 网格令牌
+
+| Token | Value | Status |
+|---|---|---|
+| grid-ruled-pitch | 8 mm | Confirmed |
+| grid-square-pitch | 5 mm | Provisional |
+| grid-dot-pitch | 5 mm | Provisional |
+| grid-ruled-density | 15% | Confirmed |
+| grid-ruled-color | rule-writing | Confirmed |
+
+### Ruled Grid · 横线网格
+
+- 默认书写行距：8 mm。
+- 默认黑色浓度：15%。
+- RGB 等效灰色：#D9D9D9。
+- 纯黑墨输出目标：15% K。
+- 引用 Spacing System 的 pitch-comfortable。
+- 引用 Color System 的 rule-writing。
+- 行距以相邻横线中心之间的距离计算。
+
+### Five-size Grid Mapping · 五级尺码网格映射
+
+| Token | XL | L | M | S | XS |
+|---|---|---|---|---|---|
+| grid-ruled-pitch | 8 | 8 | 8 | 8 | 8 |
+| grid-square-pitch | 5 | 5 | 5 | 5 | 5 |
+| grid-dot-pitch | 5 | 5 | 5 | 5 | 5 |
+| grid-ruled-density | 15% | 15% | 15% | 15% | 15% |
+
+间距单位为 mm。方格与点阵间距暂定。
+
+### Grid Implementation · 网格实现规范
+
+- 网格须限制在有效内容区域内。
+- 方格的水平与垂直间距保持一致。
+- 点阵的水平与垂直间距保持一致。
+- 不拉伸网格以填满剩余空间。
+- 分栏与模块根据内页功能定义。
+- 页边距与装订留白由独立规范定义。
+- 线条粗细与点阵直径由后续规范定义。
+- 所有网格须通过实际尺寸打印验证。
