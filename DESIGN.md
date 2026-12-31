@@ -1,6 +1,6 @@
 # BPS Design System · 设计规范
 
-Version: v0.3.0
+Version: v0.4.0
 Date: 2026-12-31
 
 ## 01. Design Principles · 设计原则
@@ -119,3 +119,80 @@ A6 General 和 A7 Pocket 为 BPS 自定义规格名称。
 - 根据纸张尺寸调整布局与信息密度。
 - 优先保证阅读清晰度及有效书写空间。
 - 6 pt 辅助文字须通过实际打印验证。
+
+## Color System · 色彩系统
+
+### Color Principles · 色彩原则
+
+- Monochrome First · 单色优先。
+- Humanistic Minimalism · 人文极简主义。
+- 继承 BDS 基础中性色及强调色。
+- 默认采用 Neutral 中性色模式。
+- 优先保证阅读清晰度及手写内容的辨识度。
+- 减少不必要的背景铺色与墨水消耗。
+- 保留纸张本色，不印刷页面背景色。
+
+### Primitive Color Tokens · 原始色彩令牌
+
+#### Neutral Palette · 中性色板
+
+| Token | Color Name | HEX |
+|---|---|---|
+| bg-1 | Warm White · 微暖白 | #F8F8F7 |
+| bg-2 | Paper White · 素纸白 | #EFEFEC |
+| bg-3 | Clay White · 陶泥白 | #E8E7E3 |
+| ui-1 | Mist Gray · 薄雾灰 | #E3E2DE |
+| ui-2 | Linen Gray · 亚麻灰 | #D5D4CF |
+| ui-3 | Sandstone Gray · 砂岩灰 | #C4C2BC |
+| tx-1 | Light Text Gray · 浅文字灰 | #9B9992 |
+| tx-2 | Graphite Gray · 石墨灰 | #706E68 |
+| tx-3 | Charcoal Black · 炭墨黑 | #292824 |
+
+#### Accent Palette · 强调色板
+
+| Token | Color Name | HEX |
+|---|---|---|
+| red | Cinnabar Red · 朱砂红 | #A04747 |
+| orange | Terracotta Orange · 陶土橙 | #A54D32 |
+| yellow | Oat Yellow · 燕麦黄 | #8A6B29 |
+| green | Moss Green · 苔藓绿 | #52683B |
+| teal | Pine Teal · 雾松青 | #4B6E6A |
+| blue | Mist Blue · 雾霭蓝 | #4D6E95 |
+| purple | Lavender Purple · 薰衣草紫 | #6B5CA3 |
+| pink | Rose Pink · 蔷薇粉 | #B66B86 |
+| brown | Coffee Brown · 咖啡棕 | #6C4A3B |
+
+### Semantic Color Tokens · 语义色彩令牌
+
+| Token | HEX | Usage |
+|---|---|---|
+| paper-bg | #FFFFFF | 纸张背景预览，不印刷背景 |
+| text-primary | #292824 | 主要文字 |
+| text-secondary | #706E68 | 次要文字 |
+| text-tertiary | #9B9992 | 辅助文字 |
+| rule-strong | #292824 | 主分隔线 |
+| rule-writing | #BFBFBF | 书写辅助线 |
+| rule-grid | #D5D4CF | 网格线 |
+| rule-subtle | #E3E2DE | 弱分隔线 |
+
+### Print Modes · 印刷色彩模式
+
+| Mode | Description | Status |
+|---|---|---|
+| Monochrome | 纯黑白模式 | Optional |
+| Neutral | 中性色模式 | Default |
+| Accent | 强调色模式 | Optional |
+
+- Monochrome：使用黑色及中性灰阶。
+- Neutral：使用 BDS 中性色。
+- Accent：使用选定的 BDS 强调色突出标题或分类。
+- 三种模式共用相同的排版结构。
+
+### Writing Rule · 书写辅助线
+
+- 默认黑色浓度：25%。
+- 白色背景下的 RGB 等效灰色：#BFBFBF。
+- 支持根据实际打印效果调整。
+- 支持纯黑墨输出时使用 25% K。
+- RGB 与 CMYK 输出效果须分别验证。
+- 浅色线条及辅助文字须通过实际打印验证。

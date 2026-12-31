@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.0] — 2026-12-31
+
+### Added
+
+- 建立单色优先的印刷色彩原则。
+- 引入 BDS 九种基础中性色及九种强调色。
+- 建立十八种原始色彩令牌。
+- 建立八种语义色彩令牌。
+- 建立 Monochrome、Neutral、Accent 三种印刷色彩模式。
+- 确立 Neutral 为默认色彩模式。
+- 确立书写辅助线初始黑色浓度为 25%，RGB 等效色为 #BFBFBF。
+- 建立保留纸张本色、不印刷页面背景的原则。
+- 定义 paper-bg、text-primary、text-secondary、text-tertiary、rule-strong、rule-writing、rule-grid、rule-subtle 八种语义角色。
+- 纯黑墨输出目标为 25% K；RGB 与 CMYK 输出及浅色线条、辅助文字须分别进行实际打印验证。
+
 ## [0.3.0] — 2026-12-31
 
 ### Added
